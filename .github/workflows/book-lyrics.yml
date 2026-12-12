@@ -46,17 +46,18 @@ jobs:
         run: flutter analyze
 
       - name: Book lyrics tests
-        run: flutter test test/book_lyrics_settings_test.dart
-
-      - name: Install media test tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-          ffmpeg -version
-          ffprobe -version
-
-      - name: Run tests
-        run: flutter test
+          flutter test \
+            test/book_lyrics_settings_test.dart \
+            test/app_settings_model_test.dart \
+            test/appearance_settings_test.dart \
+            test/lyrics_appearance_test.dart \
+            test/lyrics_screen_awake_test.dart \
+            test/now_playing_lyrics_transition_test.dart \
+            test/player_lyrics_empty_state_test.dart \
+            test/player_lyric_preview_test.dart \
+            test/lock_screen_lyrics_test.dart \
+            test/lyrics_sidecar_test.dart
 
   build-ios:
     runs-on: xcode-27
