@@ -1,5 +1,12 @@
 part of 'player_lyrics.dart';
 
+/// The listener's lyrics line-height factor (1 keeps the theme's).
+double _lyricsLineHeightScaleOf(BuildContext context) =>
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(settingsProvider).lyricsLineHeightScale;
+
 Iterable<(String, TextStyle, List<LyricWord>, bool)> _lyricSupplements(
   BuildContext context,
   LyricLine line,
@@ -20,7 +27,7 @@ Iterable<(String, TextStyle, List<LyricWord>, bool)> _lyricSupplements(
                 ? (translation ? 18.0 : 20.0)
                 : (translation ? 14.0 : 16.0)) *
             (line.isBackground ? 0.8 : 1),
-        height: 1.35,
+        height: 1.35 * _lyricsLineHeightScaleOf(context),
         fontWeight: context.isMornye
             ? (translation ? FontWeight.w600 : FontWeight.bold)
             : FontWeight.w500,
@@ -39,7 +46,8 @@ TextStyle _primaryLyricStyle(BuildContext context, {bool background = false}) =>
             : background
             ? _materialBackgroundLyricFontSize
             : _materialLyricFontSize,
-        height: context.tokens.lyricsLineHeight,
+        height:
+            context.tokens.lyricsLineHeight * _lyricsLineHeightScaleOf(context),
         fontWeight: FontWeight.bold,
       ),
     );

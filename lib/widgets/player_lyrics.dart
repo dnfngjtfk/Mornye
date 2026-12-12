@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mornye/l10n/l10n.dart';
 import 'package:mornye/providers/music_player_provider.dart';
 import 'package:mornye/providers/runtime_profile_provider.dart';
+import 'package:mornye/providers/settings_provider.dart';
 import 'package:mornye/providers/song_lyrics_offset_provider.dart';
 import 'package:mornye/providers/theme_provider.dart';
 import 'package:mornye/theme/app_motion.dart';
@@ -1115,6 +1116,18 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
     final motion = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
         : const Duration(milliseconds: 420);
+    // Spacing scales for the lyrics look; watching them here rebuilds the
+    // rows when a slider moves. Text size itself rides the MediaQuery
+    // text scaler (see the LyricsTextScale wrapper in build).
+    final horizontalPaddingScale = ref.watch(
+      settingsProvider.select((settings) => settings.lyricsHorizontalPaddingScale),
+    );
+    final lineGapScale = ref.watch(
+      settingsProvider.select((settings) => settings.lyricsLineGapScale),
+    );
+    final lineHeightScale = ref.watch(
+      settingsProvider.select((settings) => settings.lyricsLineHeightScale),
+    );
 
     return NotificationListener<ScrollNotification>(
       onNotification: (notification) {
@@ -1146,7 +1159,9 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
       },
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final inset = mornye ? mornyeLyricsContentInset : 24.0;
+          final inset =
+              (mornye ? mornyeLyricsContentInset : 24.0) *
+              horizontalPaddingScale;
           final contentWidth = (constraints.maxWidth - inset * 2).clamp(
             0.0,
             double.infinity,
@@ -1270,6 +1285,9 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
             _visible,
             _rowReveal.isAnimating,
             ambientDirection,
+            lineHeightScale,
+            horizontalPaddingScale,
+            lineGapScale,
           );
           if (_rowsDirty || rowInputs != _rowInputs) {
             _rowsDirty = false;
@@ -1327,7 +1345,7 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
                   lineDirection,
                   Padding(
                     padding: EdgeInsets.symmetric(
-                      vertical: context.tokens.lyricsLinePaddingV,
+                      vertical: context.tokens.lyricsLinePaddingV * lineGapScale,
                     ),
                     child: SizedBox(
                       height: 24,
@@ -1588,9 +1606,13 @@ class _SyncedLyricsViewState extends ConsumerState<SyncedLyricsView>
         _lines[order[row + 1]].isBackground &&
         _displayLayout.leadForLine[order[row + 1]] ==
             _displayLayout.leadForLine[index];
+    final gapScale = ref
+        .read(settingsProvider)
+        .lyricsLineGapScale;
+    final padding = context.tokens.lyricsLinePaddingV * gapScale;
     return EdgeInsets.only(
-      top: _lines[index].isBackground ? 6 : context.tokens.lyricsLinePaddingV,
-      bottom: hasBackingBelow ? 0 : context.tokens.lyricsLinePaddingV,
+      top: _lines[index].isBackground ? 6 * gapScale : padding,
+      bottom: hasBackingBelow ? 0 : padding,
     );
   }
 }
@@ -1824,7 +1846,7 @@ class LyricsCredits extends StatelessWidget {
       Theme.of(context).textTheme.bodyMedium!.copyWith(
         fontSize: context.isMornye ? 17 : 14,
         fontWeight: FontWeight.w600,
-        height: 1.4,
+        height: 1.4 * _lyricsLineHeightScaleOf(context),
         color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.48),
       );
 

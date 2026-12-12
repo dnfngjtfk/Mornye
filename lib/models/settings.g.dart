@@ -232,6 +232,17 @@ AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) => AppSettings(
   animationSpeed: json['animationSpeed'] == null
       ? 1
       : animationSpeedFromJson(json['animationSpeed']),
+  lyricsLineHeightScale: json['lyricsLineHeightScale'] == null
+      ? 1
+      : lyricsLineHeightScaleFromJson(json['lyricsLineHeightScale']),
+  lyricsHorizontalPaddingScale: json['lyricsHorizontalPaddingScale'] == null
+      ? 1
+      : lyricsHorizontalPaddingScaleFromJson(
+          json['lyricsHorizontalPaddingScale'],
+        ),
+  lyricsLineGapScale: json['lyricsLineGapScale'] == null
+      ? 1
+      : lyricsLineGapScaleFromJson(json['lyricsLineGapScale']),
   extensionVerificationBrowserMode:
       json['extensionVerificationBrowserMode'] as String? ?? 'in_app_first',
   locale: json['locale'] as String? ?? 'system',
@@ -461,6 +472,9 @@ Map<String, dynamic> _$AppSettingsToJson(
   'desktopSongsTable': instance.desktopSongsTable,
   'interfaceScale': instance.interfaceScale,
   'animationSpeed': instance.animationSpeed,
+  'lyricsLineHeightScale': instance.lyricsLineHeightScale,
+  'lyricsHorizontalPaddingScale': instance.lyricsHorizontalPaddingScale,
+  'lyricsLineGapScale': instance.lyricsLineGapScale,
   'extensionVerificationBrowserMode': instance.extensionVerificationBrowserMode,
   'locale': instance.locale,
   'lyricsMode': instance.lyricsMode,

@@ -961,6 +961,9 @@ class SettingsSearchCatalog {
            l10n.lyricsLockScreenNotification,
            l10n.lyricsLockScreenWidget,
            l10n.lyricsPlayerPreview,
+           l10n.lyricsLineHeight,
+           l10n.lyricsHorizontalPadding,
+           l10n.lyricsLineGap,
            l10n.lyricsRomanize,
            l10n.lyricsRomanizedMainLine,
          },
@@ -1008,6 +1011,21 @@ class SettingsSearchCatalog {
                'now playing',
                'karaoke',
              ],
+           ),
+           SettingsSearchEntry(
+             icon: Icons.format_line_spacing,
+             title: l10n.lyricsLineHeight,
+             keywords: const ['lyrics', 'line spacing', 'leading', 'height'],
+           ),
+           SettingsSearchEntry(
+             icon: Icons.swap_horiz,
+             title: l10n.lyricsHorizontalPadding,
+             keywords: const ['lyrics', 'side padding', 'inset', 'margin'],
+           ),
+           SettingsSearchEntry(
+             icon: Icons.height,
+             title: l10n.lyricsLineGap,
+             keywords: const ['lyrics', 'line gap', 'vertical padding'],
            ),
            SettingsSearchEntry(
              icon: Icons.record_voice_over_outlined,

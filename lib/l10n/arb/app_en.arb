@@ -13754,6 +13754,9 @@
   "audioInfoCopy": "Copy report",
   "audioInfoCopied": "Audio info copied",
   "lyricsTextSize": "Lyrics text size",
+  "lyricsLineHeight": "Lyrics line spacing",
+  "lyricsHorizontalPadding": "Lyrics side padding",
+  "lyricsLineGap": "Lyrics line gap",
   "lyricsTextPreview": "Follow every line of your favorite song",
   "lyricsBlur": "Lyrics blur",
   "@lyricsBlur": {

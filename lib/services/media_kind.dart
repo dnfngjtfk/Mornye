@@ -17,6 +17,11 @@ enum MediaKind {
   bool get isSong => this == song;
   bool get isLive => this == radio;
 
+  /// Whether the player may show this item's own lyrics: a song's, or an
+  /// audiobook file's from its tags or sidecar. A station or a podcast
+  /// episode has none to show. Online lyrics search stays song-only.
+  bool get canShowLyrics => this == song || this == book;
+
   /// A long spoken item: it resumes where it stopped and skips by seconds.
   bool get isSpoken => this == episode || this == book;
 

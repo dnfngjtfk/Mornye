@@ -245,7 +245,7 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
       (previous, next) {
         if (previous?.value?.id != next.value?.id) _seekPreview.reset();
         // A station or talk has no lyrics page.
-        if (!mediaKindOf(next.value).isSong && _currentPage == 1) {
+        if (!mediaKindOf(next.value).canShowLyrics && _currentPage == 1) {
           setState(() => _currentPage = 0);
         }
         unawaited(
@@ -256,7 +256,9 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
         );
       },
     );
-    if (!mediaKindOf(ref.read(currentMediaItemProvider).value).isSong &&
+    if (!mediaKindOf(
+          ref.read(currentMediaItemProvider).value,
+        ).canShowLyrics &&
         _currentPage == 1) {
       _currentPage = 0;
     }
@@ -332,13 +334,13 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
     });
   }
 
-  /// Reads a song's file tags, lyrics and format. A station or talk has none
-  /// to show, and its stream is not probed.
+  /// Reads a song's or audiobook file's tags, lyrics and format. A station
+  /// or talk has none to show, and its stream is not probed.
   Future<void> _loadMetadata(
     MediaItem? item, {
     required bool inspectUnresolvedContentUri,
   }) => _trackMetadata.load(
-    mediaKindOf(item).isSong ? item : null,
+    mediaKindOf(item).canShowLyrics ? item : null,
     inspectUnresolvedContentUri: inspectUnresolvedContentUri,
   );
 
@@ -900,7 +902,7 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
                         metadata: _trackMetadata,
                         seekPreview: _seekPreview,
                         colorScheme: colorScheme,
-                        showLyrics: kind.isSong && _currentPage == 1,
+                        showLyrics: kind.canShowLyrics && _currentPage == 1,
                         immersive: _lyricsImmersive,
                         compactPlayer: ref.watch(
                           settingsProvider.select((s) => s.compactPlayer),
@@ -934,7 +936,7 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
                             children: [
                               // A station or talk has no lyrics; its sleep
                               // timer takes the slot.
-                              if (!kind.isSong)
+                              if (!kind.canShowLyrics)
                                 PlayerSleepButton(colorScheme: colorScheme)
                               else
                                 IconButton(

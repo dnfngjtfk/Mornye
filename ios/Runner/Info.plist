@@ -136,7 +136,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.zarz.mornye</string>
+			<string>com.dnfngjtfk.mornye.booklyrics</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>mornye</string>

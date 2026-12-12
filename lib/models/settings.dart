@@ -137,6 +137,35 @@ double animationSpeedFromJson(Object? value) => value is num && value.isFinite
     ? value.toDouble().clamp(minAnimationSpeed, maxAnimationSpeed)
     : 1;
 
+/// Lyrics spacing, as factors of the current look: 1 keeps the theme's
+/// line height, side inset and vertical line padding unchanged.
+const double minLyricsLineHeightScale = 0.8;
+const double maxLyricsLineHeightScale = 1.6;
+
+double lyricsLineHeightScaleFromJson(Object? value) =>
+    value is num && value.isFinite
+    ? value.toDouble().clamp(minLyricsLineHeightScale, maxLyricsLineHeightScale)
+    : 1;
+
+const double minLyricsHorizontalPaddingScale = 0;
+const double maxLyricsHorizontalPaddingScale = 2;
+
+double lyricsHorizontalPaddingScaleFromJson(Object? value) =>
+    value is num && value.isFinite
+    ? value.toDouble().clamp(
+        minLyricsHorizontalPaddingScale,
+        maxLyricsHorizontalPaddingScale,
+      )
+    : 1;
+
+const double minLyricsLineGapScale = 0.5;
+const double maxLyricsLineGapScale = 2;
+
+double lyricsLineGapScaleFromJson(Object? value) =>
+    value is num && value.isFinite
+    ? value.toDouble().clamp(minLyricsLineGapScale, maxLyricsLineGapScale)
+    : 1;
+
 /// Sort choices offered by the Library, in display order.
 const librarySortModes = [
   'latest',
@@ -520,6 +549,19 @@ class AppSettings {
   /// designed speed, 2 twice as fast.
   @JsonKey(fromJson: animationSpeedFromJson)
   final double animationSpeed;
+
+  /// Lyrics line height as a factor of the theme's, 1 keeping it.
+  @JsonKey(fromJson: lyricsLineHeightScaleFromJson)
+  final double lyricsLineHeightScale;
+
+  /// Lyrics side inset as a factor of the player's, 1 keeping it.
+  @JsonKey(fromJson: lyricsHorizontalPaddingScaleFromJson)
+  final double lyricsHorizontalPaddingScale;
+
+  /// Vertical padding between lyric lines as a factor of the theme's, 1
+  /// keeping it.
+  @JsonKey(fromJson: lyricsLineGapScaleFromJson)
+  final double lyricsLineGapScale;
   final String
   extensionVerificationBrowserMode; // 'external_first' or 'in_app_first'
   final String locale;
@@ -824,6 +866,9 @@ class AppSettings {
     this.desktopSongsTable = true,
     this.interfaceScale = 1,
     this.animationSpeed = 1,
+    this.lyricsLineHeightScale = 1,
+    this.lyricsHorizontalPaddingScale = 1,
+    this.lyricsLineGapScale = 1,
     this.extensionVerificationBrowserMode = 'in_app_first',
     this.locale = 'system',
     this.lyricsMode = 'embed',
@@ -1069,6 +1114,9 @@ class AppSettings {
     bool? desktopSongsTable,
     double? interfaceScale,
     double? animationSpeed,
+    double? lyricsLineHeightScale,
+    double? lyricsHorizontalPaddingScale,
+    double? lyricsLineGapScale,
     String? extensionVerificationBrowserMode,
     String? locale,
     String? lyricsMode,
@@ -1306,6 +1354,11 @@ class AppSettings {
       desktopSongsTable: desktopSongsTable ?? this.desktopSongsTable,
       interfaceScale: interfaceScale ?? this.interfaceScale,
       animationSpeed: animationSpeed ?? this.animationSpeed,
+      lyricsLineHeightScale:
+          lyricsLineHeightScale ?? this.lyricsLineHeightScale,
+      lyricsHorizontalPaddingScale:
+          lyricsHorizontalPaddingScale ?? this.lyricsHorizontalPaddingScale,
+      lyricsLineGapScale: lyricsLineGapScale ?? this.lyricsLineGapScale,
       extensionVerificationBrowserMode:
           extensionVerificationBrowserMode ??
           this.extensionVerificationBrowserMode,

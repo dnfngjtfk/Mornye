@@ -54,6 +54,7 @@ class LyricsSettingsPage extends ConsumerWidget {
                 // own lyrics view.
                 if (settings.usesBuiltInPlayer) ...[
                   const LyricsSizeSetting(),
+                  const LyricsSpacingSettings(),
                   // Lyrics blur only where the player draws it.
                   if (context.isMornye && ref.watch(mornyeLiquidGlassProvider))
                     const LyricsBlurSetting(),

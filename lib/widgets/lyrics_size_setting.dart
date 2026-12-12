@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mornye/l10n/l10n.dart';
 import 'package:mornye/models/theme_settings.dart';
+import 'package:mornye/providers/settings_provider.dart';
 import 'package:mornye/providers/song_lyrics_offset_provider.dart';
 import 'package:mornye/providers/theme_provider.dart';
 import 'package:mornye/theme/app_tokens.dart';
@@ -415,6 +416,89 @@ class LyricsBlurSetting extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Lyrics spacing as factors of the current look: line height, the side
+/// inset and the vertical padding between lines. 100% keeps each as it was,
+/// in both player styles. Text size itself is [LyricsSizeSetting] above.
+class LyricsSpacingSettings extends ConsumerWidget {
+  const LyricsSpacingSettings({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(settingsProvider);
+    final notifier = ref.read(settingsProvider.notifier);
+
+    Widget slider({
+      required String title,
+      required double value,
+      required double min,
+      required double max,
+      required int divisions,
+      required void Function(double) onChanged,
+    }) {
+      final percent = '${(value * 100).round()}%';
+      return Padding(
+        padding: settingsRowPadding(context, const EdgeInsets.all(16)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SliderValueHeader(
+              title: title,
+              value: percent,
+              trailing: AppIconButton(
+                tooltip: context.l10n.libraryFilterReset,
+                onPressed: value == 1 ? null : () => onChanged(1),
+                icon: const Icon(Icons.restart_alt),
+              ),
+            ),
+            AppSlider(
+              value: value,
+              min: min,
+              max: max,
+              divisions: divisions,
+              label: percent,
+              semanticLabel: title,
+              semanticFormatterCallback: (value) =>
+                  '${(value * 100).round()}%',
+              onChanged: onChanged,
+              onChangeEnd: onChanged,
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        slider(
+          title: context.l10n.lyricsLineHeight,
+          value: settings.lyricsLineHeightScale,
+          min: 0.8,
+          max: 1.6,
+          divisions: 8,
+          onChanged: notifier.setLyricsLineHeightScale,
+        ),
+        slider(
+          title: context.l10n.lyricsHorizontalPadding,
+          value: settings.lyricsHorizontalPaddingScale,
+          min: 0,
+          max: 2,
+          divisions: 20,
+          onChanged: notifier.setLyricsHorizontalPaddingScale,
+        ),
+        slider(
+          title: context.l10n.lyricsLineGap,
+          value: settings.lyricsLineGapScale,
+          min: 0.5,
+          max: 2,
+          divisions: 15,
+          onChanged: notifier.setLyricsLineGapScale,
+        ),
+      ],
     );
   }
 }

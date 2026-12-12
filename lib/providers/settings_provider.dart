@@ -1306,6 +1306,24 @@ class SettingsNotifier extends Notifier<AppSettings> {
   void setAnimationSpeed(double speed) =>
       _commit(state.copyWith(animationSpeed: animationSpeedFromJson(speed)));
 
+  void setLyricsLineHeightScale(double scale) => _commit(
+    state.copyWith(
+      lyricsLineHeightScale: lyricsLineHeightScaleFromJson(scale),
+    ),
+  );
+
+  void setLyricsHorizontalPaddingScale(double scale) => _commit(
+    state.copyWith(
+      lyricsHorizontalPaddingScale: lyricsHorizontalPaddingScaleFromJson(
+        scale,
+      ),
+    ),
+  );
+
+  void setLyricsLineGapScale(double scale) => _commit(
+    state.copyWith(lyricsLineGapScale: lyricsLineGapScaleFromJson(scale)),
+  );
+
   void setExtensionVerificationBrowserMode(String mode) => _commit(
     state.copyWith(
       extensionVerificationBrowserMode:
